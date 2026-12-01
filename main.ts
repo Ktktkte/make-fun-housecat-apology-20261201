@@ -1,7 +1,9 @@
-// Sincerely Not Sorry: A Housecat's One-Line Apology
+// Sincerely Not Sorry: A Housecat's One-Line Apology (v2)
 // Writes ONE single sentence to $MAKEFUN_OUTPUT_DIR/entry.txt.
-// The cat apologises for knocking a full cup of coffee onto a keyboard,
-// with no genuine regret anywhere in it.
+// REVISED: the cat apologises to the COFFEE, not the human — the coffee
+// deserved better than a two-finger typist, so the spill is reframed
+// as the coffee getting a hero's death on the keyboard. The joke lands
+// in the last words; the human is not even the addressee.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,15 +13,14 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 // never from process.cwd(). Output goes ONLY to $MAKEFUN_OUTPUT_DIR.
 void scriptDir;
 
-// One sentence, built from three beats so the joke lands in the last words:
-// (1) a hollow "sorry", (2) the cup was in the cat's sunbeam + the typing
-// was deafening, (3) the spill reframed as debugging help.
-const beats = [
-  "Sorry about your coffee baptizing the keyboard",
-  "it was sitting in my sunbeam and your typing was deafening",
-  "somebody had to debug that racket with a splash",
-];
-const sentence = `${beats[0]} — ${beats[1]}, and ${beats[2]}.`;
+// One sentence, assembled from named parts so the joke lands in the
+// last words: (1) a hollow "sorry" aimed at the coffee, not the human,
+// (2) the two-finger typing as the insult to the coffee, (3) the spill
+// reframed as a hero's death — the cat as the coffee's liberator.
+const addressee = "Sorry, coffee";
+const grievance = "you deserved better than a two-finger typist";
+const twist = "so I gave you a hero's death all over the keyboard";
+const sentence = `${addressee} — ${grievance}, ${twist}.`;
 
 // Gate: UTF-8, 1–200 chars, not only whitespace, exactly one sentence.
 if (
